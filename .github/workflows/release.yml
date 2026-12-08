@@ -33,17 +33,20 @@ jobs:
           targets: wasm32v1-none
 
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "protocol -> target"
 
       # Same command CI runs on every PR, so a tag that reaches this workflow
       # builds the wasm the exact same way it was already verified to build.
       - name: Build wasm
+        working-directory: protocol
         run: cargo build --target wasm32v1-none --release
 
       - name: Collect artifacts and hashes
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp target/wasm32v1-none/release/*.wasm dist/
+          cp protocol/target/wasm32v1-none/release/*.wasm dist/
           cd dist
           sha256sum *.wasm | tee checksums.txt
 
@@ -55,7 +58,7 @@ jobs:
         uses: orhun/git-cliff-action@v4
         id: changelog
         with:
-          config: cliff.toml
+          config: protocol/cliff.toml
           args: --latest --strip header
         env:
           OUTPUT: CHANGES.md
@@ -78,7 +81,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           for p in attest policy-spend program record registry; do
             (
-              cd "packages/$p"
+              cd "protocol/packages/$p"
               # The committed version may already equal the tag (the first
               # release is v0.1.0 and every package says 0.1.0), which plain
               # `npm version` refuses.
@@ -86,15 +89,15 @@ jobs:
               npm ci
               npm run build
               # Apache-2.0 requires the licence text to travel with the code.
-              cp ../../LICENSE .
+              cp ../../../LICENSE .
             )
           done
 
       - name: Verify bindings are publishable
-        run: ./scripts/check-bindings-publishable.sh
+        run: ./protocol/scripts/check-bindings-publishable.sh
 
       # Authenticates through the trusted publisher set on each package on
-      # npmjs.com (milepost-labs / milepost / release.yml, direct publish
+      # npmjs.com (monevopost-labs / milepost / release.yml, direct publish
       # allowed). If that is missing or wrong, npm uploads unauthenticated and the
       # publish fails with E404 on that package — still before the GitHub Release
       # is created, so re-running the failed job after fixing it is safe.
@@ -116,7 +119,7 @@ jobs:
               echo "$NAME@$VERSION is already published, skipping"
               continue
             fi
-            (cd "packages/$p" && npm publish --provenance --access public --tag "$DIST_TAG")
+            (cd "protocol/packages/$p" && npm publish --provenance --access public --tag "$DIST_TAG")
           done
 
       - name: Create release

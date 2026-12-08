@@ -15,7 +15,7 @@ All reads come from one of two places:
 
 **Design rule:** lists come from the index and are labelled advisory. Anything a user acts on is re-read on-chain first. A stale index produces a visible notice.
 
-- Indexer base URL: `https://milepost-labs.github.io/milepost-indexer/v1` (override with `VITE_INDEXER_URL`)
+- Indexer base URL: `https://monevopost-labs.github.io/milepost-indexer/v1` (override with `VITE_INDEXER_URL`)
 - Files: `meta.json`, `programmes.json`, `programmes/<id>/awards.json`
 - Helper: `src/lib/indexer.ts` — `fetchMeta`, `fetchProgrammes`, `fetchAwards`, `isStale`, `STALE_AFTER_MS`
 

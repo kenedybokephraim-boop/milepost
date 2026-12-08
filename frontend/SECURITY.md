@@ -7,13 +7,13 @@ flaw here can move money even when the contracts are correct.
 
 Report privately, never in a public issue or pull request:
 
-- **Preferred:** [GitHub private vulnerability reporting](https://github.com/milepost-labs/milepost/security/advisories/new) on the milepost repository.
+- **Preferred:** [GitHub private vulnerability reporting](https://github.com/monevopost-labs/milepost/security/advisories/new) on the milepost repository.
 - **Alternative:** email `security@milepost.io`.
 
 Say that the report concerns `milepost-frontend`, and include the impact, steps
 to reproduce, and any suggested fix. Response targets and the disclosure process
 are the ones in milepost's
-[SECURITY.md](https://github.com/milepost-labs/milepost/blob/main/SECURITY.md).
+[SECURITY.md](https://github.com/monevopost-labs/milepost/blob/main/SECURITY.md).
 
 ## Scope
 

@@ -41,7 +41,7 @@ describe('testnet (the default)', () => {
       name: 'testnet',
       passphrase: registryNetworks.testnet.networkPassphrase,
       rpcUrl: 'https://soroban-testnet.stellar.org',
-      indexerUrl: 'https://milepost-labs.github.io/milepost-indexer/v1',
+      indexerUrl: 'https://monevopost-labs.github.io/milepost-indexer/v1',
       contracts: {
         registry: registryNetworks.testnet.contractId,
         attest: attestNetworks.testnet.contractId,

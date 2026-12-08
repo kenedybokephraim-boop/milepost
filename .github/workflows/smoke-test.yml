@@ -30,23 +30,24 @@ jobs:
           version: 28.0.0
 
       - name: Build wasm
+        working-directory: protocol
         run: stellar contract build
 
       - name: Deploy to testnet
         id: deploy
-        run: ./scripts/deploy.sh testnet milepost-smoke-deployer
+        run: ./protocol/scripts/deploy.sh testnet milepost-smoke-deployer
         continue-on-error: true
 
       - name: Seed scenario
         id: seed
         if: steps.deploy.outcome == 'success'
-        run: ./scripts/seed.sh testnet
+        run: ./protocol/scripts/seed.sh testnet
         continue-on-error: true
 
       - name: Wait for application window
         if: steps.seed.outcome == 'success'
         run: |
-          SEED=deployments/testnet.seed.json
+          SEED=protocol/deployments/testnet.seed.json
           APPLY_DEADLINE=$(python3 -c "import json;print(json.load(open('$SEED'))['deadlines']['apply'])")
           NOW=$(date +%s)
           REMAINING=$((APPLY_DEADLINE - NOW + 3))
@@ -58,15 +59,15 @@ jobs:
       - name: Run review stage
         id: review
         if: steps.seed.outcome == 'success'
-        run: ./scripts/seed-review.sh testnet
+        run: ./protocol/scripts/seed-review.sh testnet
         continue-on-error: true
 
       - name: Assert final state
         if: steps.review.outcome == 'success'
         run: |
           set -euo pipefail
-          SEED=deployments/testnet.seed.json
-          DEPLOYMENT=deployments/testnet.json
+          SEED=protocol/deployments/testnet.seed.json
+          DEPLOYMENT=protocol/deployments/testnet.json
 
           read_json() {
             python3 -c "import json,sys;v=json.load(open(sys.argv[1]));[v:=v[k] for k in sys.argv[2:]];print(v)" "$@"

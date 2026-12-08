@@ -1,12 +1,12 @@
 {
   "version": "0.1.0",
-  "name": "@milepost/program",
-  "description": "TypeScript client for a Milepost programme contract: contributions, applications, review and conditional tranche release.",
+  "name": "@milepost/registry",
+  "description": "TypeScript client for Milepost's registry contract: the programme factory and protocol configuration.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/milepost-labs/milepost.git",
-    "directory": "packages/program"
+    "url": "git+https://github.com/monevopost-labs/milepost.git",
+    "directory": "protocol/packages/registry"
   },
   "type": "module",
   "exports": "./dist/index.js",

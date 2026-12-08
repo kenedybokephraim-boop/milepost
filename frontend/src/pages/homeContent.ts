@@ -504,7 +504,7 @@ export const LIMITS: Claim[] = [
 
 /* ── For developers ──────────────────────────────────────────────────────── */
 
-export const REPO_URL = 'https://github.com/milepost-labs/milepost';
+export const REPO_URL = 'https://github.com/monevopost-labs/milepost';
 
 /** The published bindings, one package per contract. */
 export const INSTALL_COMMAND =
@@ -526,7 +526,7 @@ export const CONTRACTS: ContractLine[] = [
   {
     name: 'milepost-indexer',
     description: 'Reads contract events and publishes the lists, because the contracts keep none.',
-    href: 'https://github.com/milepost-labs/milepost-indexer',
+    href: 'https://github.com/monevopost-labs/milepost-indexer',
   },
 ];
 

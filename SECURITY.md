@@ -5,7 +5,7 @@
 We take the security of Milepost smart contracts and protocol infrastructure seriously. If you discover a security vulnerability, please report it responsibly rather than disclosing it publicly or opening a public GitHub issue.
 
 ### How to Report
-- **Preferred Method**: Use [GitHub Private Vulnerability Reporting](https://github.com/milepost-labs/milepost/security/advisories/new) under the repository's **Security** tab.
+- **Preferred Method**: Use [GitHub Private Vulnerability Reporting](https://github.com/monevopost-labs/milepost/security/advisories/new) under the repository's **Security** tab.
 - **Alternative Contact**: Email security disclosures to `security@milepost.io` with full details of the vulnerability.
 
 Please include:

@@ -27,7 +27,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PACKAGES=(attest policy-spend program record registry)
 
 CONSUMERS=()
-for arg in "${@:-$ROOT/frontend}"; do
+for arg in "${@:-$ROOT/../frontend}"; do
   if [[ ! -f "$arg/package.json" ]] || ! grep -q '"@milepost/program"' "$arg/package.json"; then
     echo "error: $arg does not depend on @milepost/*" >&2
     echo "pass frontend/ or a milepost-indexer checkout" >&2

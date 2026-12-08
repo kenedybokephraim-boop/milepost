@@ -17,6 +17,9 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: protocol
     permissions:
       contents: read
     steps:
@@ -26,6 +29,8 @@ jobs:
           targets: wasm32v1-none
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: "protocol -> target"
 
       - name: Format
         run: cargo fmt --all --check
@@ -163,7 +168,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: milepost-labs/milepost-indexer
+          repository: monevopost-labs/milepost-indexer
           path: milepost-indexer
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -172,20 +177,20 @@ jobs:
           cache-dependency-path: "**/package-lock.json"
 
       - name: Build bindings and install them into both consumers
-        run: ./scripts/frontend-with-local-bindings.sh frontend milepost-indexer
+        run: ./protocol/scripts/frontend-with-local-bindings.sh frontend milepost-indexer
 
       # Nothing else inspects what `npm publish` would actually upload. A
       # package that ships without dist/ installs cleanly and only fails when a
       # consumer imports it, so check the tarball on every PR rather than
       # discovering it when a release tag is pushed.
       - name: Verify bindings are publishable
-        run: ./scripts/check-bindings-publishable.sh
+        run: ./protocol/scripts/check-bindings-publishable.sh
 
       # The file list above cannot see a broken `exports` map, a missing type
       # file or an ESM-only import. Install the real tarballs into an empty
       # project and use them the way an integrator would.
       - name: Install, import and typecheck each binding package
-        run: ./scripts/check-bindings-consumable.sh
+        run: ./protocol/scripts/check-bindings-consumable.sh
 
       # Every contract error must have a plain-language explanation in the app,
       # and the app must not explain a code the contracts no longer have.
@@ -277,13 +282,13 @@ jobs:
       # is deliberate and documented in scripts/check-npm-advisories.sh, which
       # is the only place that needs to change when the policy changes.
       - name: Check npm dependencies for known advisories
-        run: ./scripts/check-npm-advisories.sh
+        run: ./protocol/scripts/check-npm-advisories.sh
 
       # The examples/ scripts show integrators how to call the published
       # packages. Typecheck them against this checkout's bindings, built by the
       # first step, so a binding change that would break them fails here.
       - name: Typecheck examples against local bindings
-        run: ./scripts/typecheck-examples.sh
+        run: ./protocol/scripts/typecheck-examples.sh
 
   accessibility:
     name: Accessibility checks

@@ -31,7 +31,7 @@ Welcome, and thank you for your interest in contributing to Milepost! This guide
 
 **Clone**
 ```bash
-git clone https://github.com/milepost-labs/milepost.git
+git clone https://github.com/monevopost-labs/milepost.git
 cd milepost
 ```
 
@@ -66,7 +66,7 @@ Common commands and workflows are available via `just` (or standard `make`):
 ## 3. Frontend
 
 The web app lives in [`frontend/`](frontend/), and the indexer that builds the
-lists it reads in [milepost-indexer](https://github.com/milepost-labs/milepost-indexer).
+lists it reads in [milepost-indexer](https://github.com/monevopost-labs/milepost-indexer).
 Both have their own contributing guides and checks, and both install published
 `@milepost/*` versions, so neither sees a contract change until it is released.
 
@@ -519,7 +519,7 @@ tagging is a manual, deliberate act, not an automated bump.
 Publishing needs no npm token, and token publishing is disallowed on all five
 packages. Each of them on [npmjs.com](https://www.npmjs.com/) has a trusted
 publisher for GitHub Actions
-— organisation `milepost-labs`, repository `milepost`, workflow `release.yml`,
+— organisation `monevopost-labs`, repository `milepost`, workflow `release.yml`,
 no environment, direct publishing allowed — and the release job authenticates
 with its own short-lived OIDC credential. Those values are case-sensitive and
 npm does not check them when they are saved. After adding one, reopen the

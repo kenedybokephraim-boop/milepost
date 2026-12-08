@@ -50,7 +50,7 @@ never mocked.
 
 ## Mocking a contract client
 
-The generated clients from [`@milepost/*`](https://github.com/milepost-labs/milepost/tree/main/packages) are plain objects, so a test supplies its
+The generated clients from [`@milepost/*`](https://github.com/monevopost-labs/milepost/tree/main/packages) are plain objects, so a test supplies its
 own response with a mock. A worked example from
 [`useContractRead.test.ts`](../src/hooks/useContractRead.test.ts) —
 a read returning a value:
@@ -137,7 +137,7 @@ render a page with mocked hooks and assert on the visible result.
 
 ## What is out of scope
 
-Contract testing is a separate guide, in milepost ([testing guide](https://github.com/milepost-labs/milepost/blob/main/docs/testing-guide.md)).
+Contract testing is a separate guide, in milepost ([testing guide](https://github.com/monevopost-labs/milepost/blob/main/docs/testing-guide.md)).
 End-to-end browser testing does not exist here, and there is no intention of
 adding it — the no-network rule is what makes the suite deterministic, and e2e
 tests would reintroduce exactly the flakiness it removes.

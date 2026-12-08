@@ -57,10 +57,10 @@ if leaked:
     problems.append("tarball ships files that are not API: " + ", ".join(leaked))
 
 repo = manifest.get("repository") or {}
-if "github.com/milepost-labs/milepost" not in (repo.get("url") or ""):
-    problems.append("repository.url must point at milepost-labs/milepost (npm provenance checks it)")
-if repo.get("directory") != f"packages/{pkg}":
-    problems.append(f"repository.directory must be packages/{pkg}")
+if "github.com/monevopost-labs/milepost" not in (repo.get("url") or ""):
+    problems.append("repository.url must point at monevopost-labs/milepost (npm provenance checks it)")
+if repo.get("directory") != f"protocol/packages/{pkg}":
+    problems.append(f"repository.directory must be protocol/packages/{pkg}")
 if not manifest.get("license"):
     problems.append("package.json has no license")
 

@@ -123,7 +123,7 @@ collection has unbounded write and archival cost.
 and publishes JSON lists, because the contracts keep none. It runs as a
 scheduled GitHub Actions workflow and deploys to GitHub Pages.
 
-- Base: `https://milepost-labs.github.io/milepost-indexer/v1`
+- Base: `https://monevopost-labs.github.io/milepost-indexer/v1`
   (override with `VITE_INDEXER_URL`)
 - `meta.json`, `programmes.json`, `programmes/<id>/awards.json`
 - `frontend/src/lib/indexer.ts` — `fetchMeta`, `fetchProgrammes`, `fetchAwards`,

@@ -8,13 +8,13 @@ node_modules/
 dist/
 *.log
 
-# Deployed contract ids are written here by scripts/deploy.sh; they are
+# Deployed contract ids are written here by protocol/scripts/deploy.sh; they are
 # environment-specific and should not be committed.
-deployments/*.json
-!deployments/.gitkeep
+protocol/deployments/*.json
+!protocol/deployments/.gitkeep
 
 # Internal integration notes — kept local, not published.
-docs/frontend-integration.md
+protocol/docs/frontend-integration.md
 
 # Issue drafts under review — not repository documentation.
 drafts/

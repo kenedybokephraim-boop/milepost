@@ -1,6 +1,6 @@
 # Contributing to Milepost frontend
 
-This is the web app for [Milepost](https://github.com/milepost-labs/milepost).
+This is the web app for [Milepost](https://github.com/monevopost-labs/milepost).
 It lives in `frontend/` and uses the published `@milepost/*` packages. Contract,
 bindings and protocol work happens in the same repository, outside this
 directory.
@@ -16,7 +16,7 @@ directory.
 ## Local setup
 
 ```sh
-git clone https://github.com/milepost-labs/milepost.git
+git clone https://github.com/monevopost-labs/milepost.git
 cd milepost/frontend
 npm ci
 npm run dev
@@ -33,7 +33,7 @@ VITE_SOROBAN_RPC_URL=https://soroban-testnet.stellar.org
 # Contract id of the programme that pages fall back to. Default: the seeded testnet programme
 VITE_PROGRAMME_ID=
 # Published index that supplies the lists the contracts cannot answer, such as
-# who holds an award. Default: https://milepost-labs.github.io/milepost-indexer/v1
+# who holds an award. Default: https://monevopost-labs.github.io/milepost-indexer/v1
 VITE_INDEXER_URL=
 ```
 
@@ -43,7 +43,7 @@ these that is missing: `VITE_MAINNET_RPC_URL`, `VITE_MAINNET_INDEXER_URL`,
 `VITE_MAINNET_REGISTRY_ID`, `VITE_MAINNET_ATTEST_ID`, `VITE_MAINNET_RECORD_ID`
 and `VITE_MAINNET_POLICY_ID`. The code reads all of it from `src/config/network.ts`.
 
-The index is built by [milepost-indexer](https://github.com/milepost-labs/milepost-indexer)
+The index is built by [milepost-indexer](https://github.com/monevopost-labs/milepost-indexer)
 and is advisory: every entry it lists is read back from the contract before the
 app treats it as fact, so a list that is stale, missing or wrong can only hide
 something, never show something false.
@@ -312,7 +312,7 @@ npm run test:design-system                           # runs the guard's own test
 ## Contract changes
 
 If a feature needs a contract change, open the issue in
-[milepost](https://github.com/milepost-labs/milepost/issues). This repository
+[milepost](https://github.com/monevopost-labs/milepost/issues). This repository
 only uses released bindings; to try the app against an unreleased change, see
 "Against unreleased bindings" in the [README](README.md#running-it).
 

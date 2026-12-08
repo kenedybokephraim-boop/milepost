@@ -43,7 +43,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 THRESHOLD="${1:-high}"
-EXCEPTIONS_FILE="$ROOT/.github/npm-audit-exceptions.json"
+EXCEPTIONS_FILE="$ROOT/../.github/npm-audit-exceptions.json"
 LOCKFILE_DIRS=(packages/attest packages/policy-spend packages/program packages/record packages/registry)
 
 case "$THRESHOLD" in

@@ -44,7 +44,7 @@ const TESTNET_CONTRACTS = Object.freeze({
 });
 
 const TESTNET_RPC_URL = 'https://soroban-testnet.stellar.org';
-const TESTNET_INDEXER_URL = 'https://milepost-labs.github.io/milepost-indexer/v1';
+const TESTNET_INDEXER_URL = 'https://monevopost-labs.github.io/milepost-indexer/v1';
 const TESTNET_PROGRAMME_ID = 'CD6X33SKLUEMANS67ID3LJL572FFGERMMJCIFRW7P7EKZQLH35XT67C6';
 
 const trimUrl = (url: string) => url.trim().replace(/\/+$/, '');

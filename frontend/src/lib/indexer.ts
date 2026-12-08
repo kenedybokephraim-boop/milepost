@@ -3,7 +3,7 @@
  *
  * The contracts store everything under per-address keys and keep no lists, so
  * there is no on-chain way to ask "who holds an award in this programme?".
- * [milepost-indexer](https://github.com/milepost-labs/milepost-indexer) reads
+ * [milepost-indexer](https://github.com/monevopost-labs/milepost-indexer) reads
  * the events, rebuilds the lists and publishes them as static JSON every hour.
  *
  * **A list here says where to look, never what is true.** Every entry must be

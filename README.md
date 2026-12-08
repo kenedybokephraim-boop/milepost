@@ -28,9 +28,16 @@ That gap is why this is built on Stellar rather than an EVM chain:
 - **Policy signers** mean a tranche can land in a recipient's own wallet and
   still only be spendable to verified payees.
 
+## Repository layout
+
+The codebase is split into two top-level directories:
+
+- [`protocol/`](protocol/) — Soroban smart contracts (`contracts/`), shared crates (`crates/`), generated TypeScript bindings (`packages/`), examples, deployments, protocol docs, and protocol scripts.
+- [`frontend/`](frontend/) — React 19 + TypeScript + Vite web application.
+
 ## Glossary
 
-New to the repo? Start with the [glossary](docs/glossary.md): it explains the Stellar, Soroban, and protocol terms the code and docs use without assuming prior domain knowledge.
+New to the repo? Start with the [glossary](protocol/docs/glossary.md): it explains the Stellar, Soroban, and protocol terms the code and docs use without assuming prior domain knowledge.
 
 ## One protocol, many verticals
 
@@ -73,12 +80,12 @@ graph TD
 
 | Crate | Role | Wasm |
 | --- | --- | ---: |
-| [`program`](contracts/program) | One funding round: contributions, applications, review, awards, tranche release, refunds | 59,754 |
-| [`policy_spend`](contracts/policy-spend) | Smart wallet policy signer limiting spend to verified payees | 35,631 |
-| [`record`](contracts/record) | Portable, non-transferable recipient standing | 23,555 |
-| [`attest`](contracts/attest) | Schema-based attestation registry | 23,535 |
-| [`registry`](contracts/registry) | Factory and protocol configuration | 19,887 |
-| [`types`](crates/types) | Types crossing contract boundaries — no contract, no wasm | — |
+| [`program`](protocol/contracts/program) | One funding round: contributions, applications, review, awards, tranche release, refunds | 59,754 |
+| [`policy_spend`](protocol/contracts/policy-spend) | Smart wallet policy signer limiting spend to verified payees | 35,631 |
+| [`record`](protocol/contracts/record) | Portable, non-transferable recipient standing | 23,555 |
+| [`attest`](protocol/contracts/attest) | Schema-based attestation registry | 23,535 |
+| [`registry`](protocol/contracts/registry) | Factory and protocol configuration | 19,887 |
+| [`types`](protocol/crates/types) | Types crossing contract boundaries — no contract, no wasm | — |
 
 `attest`, `record` and `policy_spend` know nothing about the rest of the
 protocol. Soroban has no EAS equivalent and no standard spend-policy library, so
@@ -189,7 +196,7 @@ installed, which bounds a misconfiguration to a single tranche.
   deserves funding, so a different role decides it. The same key also maintains
   the verifier set, chooses the mode at `finalize`, and can pause or cancel. It
   cannot move the money, but those powers compose into a real path to it, so
-  [the security model](docs/security-model.md) spells out what a compromised
+  [the security model](protocol/docs/security-model.md) spells out what a compromised
   creator key can and cannot reach.
 - **Registry** is admin of `record`. A programme may write standing *because the
   registry deployed it*, never because it asked. A programme deployed any other
@@ -260,7 +267,7 @@ Programmes are instantiated from wasm hash
 its own address and isolated state. Protocol fee is 250 bps.
 
 Re-running the deploy script produces a fresh set rather than upgrading these.
-Current ids always live in `deployments/testnet.json`.
+Current ids always live in `protocol/deployments/testnet.json`.
 
 ## Quickstart
 
@@ -268,7 +275,7 @@ From a clean checkout, one command builds, deploys, seeds a scenario, waits
 out the application window, and runs the review stage:
 
 ```sh
-./scripts/quickstart.sh testnet
+./protocol/scripts/quickstart.sh testnet
 ```
 
 It checks for the `stellar` CLI and the `wasm32v1-none` Rust target up front
@@ -280,7 +287,7 @@ with a summary of the programme address, the awards the reviewers settled on,
 and what was released.
 
 Pass a different network or deployer key the same way the underlying scripts
-accept them: `./scripts/quickstart.sh testnet my-deployer-key`.
+accept them: `./protocol/scripts/quickstart.sh testnet my-deployer-key`.
 
 Prefer the individual steps below if you want to inspect state (or run other
 commands) between them.
@@ -296,14 +303,15 @@ You can use `just` or `make` for quick task execution with correct build depende
 * `just test` / `make test` — Run workspace tests (builds WASM first)
 * `just lint` / `make lint` — Run `cargo fmt` and `cargo clippy` (builds WASM first)
 * `just frontend-local-bindings` / `make frontend-local-bindings` — Build and test the app in `frontend/` against this checkout's bindings after changing a contract
-* `just deploy` / `make deploy` — Deploy contracts using `./scripts/deploy.sh`
-* `just seed` / `make seed` — Seed protocol scenario data using `./scripts/seed.sh`
+* `just deploy` / `make deploy` — Deploy contracts using `./protocol/scripts/deploy.sh`
+* `just seed` / `make seed` — Seed protocol scenario data using `./protocol/scripts/seed.sh`
 
 ```sh
+cd protocol
 cargo test                        # 133 tests
 cargo clippy --all-targets -- -D warnings
 cargo build --target wasm32v1-none --release
-./scripts/deploy.sh testnet       # deploy, write ids to deployments/
+./scripts/deploy.sh testnet       # deploy, write ids to protocol/deployments/
 ```
 
 Build the wasm before running tests: `registry`'s tests instantiate a programme
@@ -312,7 +320,7 @@ from its built artifact, the same way the registry does on-chain.
 ## Web app
 
 The app is in [`frontend/`](frontend/): React 19, TypeScript and Vite, talking
-to the contracts through the generated bindings in `packages/`.
+to the contracts through the generated bindings in `protocol/packages/`.
 
 ```sh
 npm ci --prefix frontend
@@ -336,8 +344,8 @@ npm test --prefix frontend
 ## Seeding a scenario
 
 ```sh
-./scripts/seed.sh testnet          # programme, funding, two applications
-./scripts/seed-review.sh testnet   # once the application window closes
+./protocol/scripts/seed.sh testnet          # programme, funding, two applications
+./protocol/scripts/seed-review.sh testnet   # once the application window closes
 ```
 
 Two halves, because phases are driven by wall-clock deadlines and the review
@@ -346,30 +354,30 @@ cases that matter: two applicants asking for very different amounts, reviewers
 who disagree 300/100/500 on the same applicant, both `Allocated` and `Direct`
 awards, and a real attestation under a restricted schema.
 
-Accounts and ids land in `deployments/<network>.seed.json`.
+Accounts and ids land in `protocol/deployments/<network>.seed.json`.
 
 For prerequisites, why the steps above are ordered the way they are, how to
 verify each one, and what to do when one fails partway, see
-[docs/deployment-runbook.md](docs/deployment-runbook.md).
+[protocol/docs/deployment-runbook.md](protocol/docs/deployment-runbook.md).
 
 ## Error Reference
 
-For a full list of error codes, causes, and recommended actions across all five contracts, see [docs/error-code-reference.md](docs/error-code-reference.md).
+For a full list of error codes, causes, and recommended actions across all five contracts, see [protocol/docs/error-code-reference.md](protocol/docs/error-code-reference.md).
 
 ## Learn more
 
-- [TTL Strategy](docs/ttl-strategy.md)
-- [Programme Metadata](docs/programme-metadata.md)
-- [Error Codes](docs/error-code-reference.md)
-- [Security Model and Trust Assumptions](docs/security-model.md)
-- [Integrator FAQ](docs/integrator-faq.md) — recurring questions, answered with
+- [TTL Strategy](protocol/docs/ttl-strategy.md)
+- [Programme Metadata](protocol/docs/programme-metadata.md)
+- [Error Codes](protocol/docs/error-code-reference.md)
+- [Security Model and Trust Assumptions](protocol/docs/security-model.md)
+- [Integrator FAQ](protocol/docs/integrator-faq.md) — recurring questions, answered with
   the reasoning behind the design rather than only the behaviour
-- [Upgrade and Compatibility](docs/upgrade-and-compatibility.md) — what stays
+- [Upgrade and Compatibility](protocol/docs/upgrade-and-compatibility.md) — what stays
   stable across releases, how a breaking change is signalled, and what to do
   when one lands
 ## TypeScript bindings
 
-`packages/` holds generated clients, checked in so a frontend can build without
+`protocol/packages/` holds generated clients, checked in so a frontend can build without
 compiling the contracts. The Milepost web app, in [`frontend/`](frontend/),
 installs them from npm. The four singleton contracts carry their deployed
 address as `networks.testnet`; `@milepost/program` does not, because every

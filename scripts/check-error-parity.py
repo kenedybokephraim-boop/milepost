@@ -10,11 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 ERRORS = ROOT / "frontend/src/lib/errors.ts"
 
 CONTRACTS = {
-    "program": (ROOT / "contracts/program/src/lib.rs", "Error"),
-    "attest": (ROOT / "contracts/attest/src/lib.rs", "Error"),
-    "record": (ROOT / "contracts/record/src/lib.rs", "Error"),
-    "registry": (ROOT / "contracts/registry/src/lib.rs", "Error"),
-    "policy": (ROOT / "contracts/policy-spend/src/lib.rs", "SpendError"),
+    "program": (ROOT / "protocol/contracts/program/src/lib.rs", "Error"),
+    "attest": (ROOT / "protocol/contracts/attest/src/lib.rs", "Error"),
+    "record": (ROOT / "protocol/contracts/record/src/lib.rs", "Error"),
+    "registry": (ROOT / "protocol/contracts/registry/src/lib.rs", "Error"),
+    "policy": (ROOT / "protocol/contracts/policy-spend/src/lib.rs", "SpendError"),
 }
 TABLES = {
     "program": "PROGRAM",

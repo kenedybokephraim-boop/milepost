@@ -3,7 +3,7 @@
 The web app for [Milepost](../README.md), conditional disbursement on Stellar.
 React 19 + TypeScript + Vite. It talks to the Soroban contracts through the
 generated bindings, installed from npm as `@milepost/*` like any other
-dependency; their source lives in [`packages/`](../packages) alongside this
+dependency; their source lives in [`protocol/packages/`](../protocol/packages) alongside this
 directory.
 
 ## Running it
@@ -18,7 +18,7 @@ npm run dev
 released. To try one before then, run this from the repository root:
 
 ```sh
-./scripts/frontend-with-local-bindings.sh frontend
+./protocol/scripts/frontend-with-local-bindings.sh frontend
 ```
 
 It builds the bindings from that checkout and installs them here, leaving
@@ -56,7 +56,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately, as
 
 The repository [README](../README.md) covers what the protocol does, how money
 moves and the disbursement modes.
-[`docs/error-code-reference.md`](../docs/error-code-reference.md) lists every
+[`protocol/docs/error-code-reference.md`](../protocol/docs/error-code-reference.md) lists every
 error each contract can return, with the cause and what a caller should do
-about it. The generated clients in [`packages/`](../packages) are the authority
+about it. The generated clients in [`protocol/packages/`](../protocol/packages) are the authority
 on the exact shapes.
